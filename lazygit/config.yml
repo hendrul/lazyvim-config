@@ -36,3 +36,11 @@ customCommands:
         labelFormat: '#{{.number}} {{.title}}'
     command: 'gh pr checkout {{.Form.PR}}'
     loadingText: 'Checking out PR...'
+
+  - key: '<c-n>'
+    context: 'global'
+    description: 'Open repository in new Neovim tab'
+    command: >-
+      nvim --server "$NVIM" --remote-expr
+      "luaeval('OpenLazyGitRepo(_A)', '$(git rev-parse --show-toplevel | sed "s/'/''/g")')"
+    output: none
