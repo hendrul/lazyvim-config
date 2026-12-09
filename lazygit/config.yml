@@ -11,3 +11,28 @@ git:
 
     - name: default
       type: rawGit
+
+# customCommands:
+#   - key: '<c-p>'
+#     context: 'localBranches'
+#     description: 'Checkout Pull Request'
+#     prompts:
+#       - type: 'input'
+#         title: 'Pull Request number'
+#     command: 'gh pr checkout {{index .PromptResponses 0}}'
+#     loadingText: 'Checking out PR...'
+
+customCommands:
+  - key: '<c-p>'
+    context: 'global'
+    description: 'List Pull Requests'
+    prompts:
+      - type: 'menuFromCommand'
+        title: 'Pull Requests'
+        key: 'PR'
+        command: 'gh pr list --limit 100'
+        filter: '^(?P<number>\d+)\s+(?P<title>.+)$'
+        valueFormat: '{{.number}}'
+        labelFormat: '#{{.number}} {{.title}}'
+    command: 'gh pr checkout {{.Form.PR}}'
+    loadingText: 'Checking out PR...'
