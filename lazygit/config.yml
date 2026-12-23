@@ -1,0 +1,46 @@
+git:
+  diffRenderers:
+    - name: delta
+      type: stdinFilter
+      command: "delta --{{colorScheme}} --paging=never --side-by-side"
+      colorArg: always
+
+    - name: difftastic
+      type: extDiff
+      command: "difft --color=always --background={{colorScheme}} --syntax-highlight=on --display=side-by-side --context={{diffContext}} --width={{width}}"
+
+    - name: default
+      type: rawGit
+
+# customCommands:
+#   - key: '<c-p>'
+#     context: 'localBranches'
+#     description: 'Checkout Pull Request'
+#     prompts:
+#       - type: 'input'
+#         title: 'Pull Request number'
+#     command: 'gh pr checkout {{index .PromptResponses 0}}'
+#     loadingText: 'Checking out PR...'
+
+customCommands:
+  - key: '<c-p>'
+    context: 'global'
+    description: 'List Pull Requests'
+    prompts:
+      - type: 'menuFromCommand'
+        title: 'Pull Requests'
+        key: 'PR'
+        command: 'gh pr list --limit 100'
+        filter: '^(?P<number>\d+)\s+(?P<title>.+)$'
+        valueFormat: '{{.number}}'
+        labelFormat: '#{{.number}} {{.title}}'
+    command: 'gh pr checkout {{.Form.PR}}'
+    loadingText: 'Checking out PR...'
+
+  - key: '<c-n>'
+    context: 'global'
+    description: 'Open repository in new Neovim tab'
+    command: >-
+      nvim --server "$NVIM" --remote-expr
+      "luaeval('OpenLazyGitRepo(_A)', '$(git rev-parse --show-toplevel | sed "s/'/''/g")')"
+    output: none
