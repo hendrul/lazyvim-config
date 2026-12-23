@@ -38,3 +38,12 @@ vim.api.nvim_create_autocmd({ "DirChanged", "TabEnter", "TabNewEntered" }, {
 })
 
 vim.schedule(refresh_tab_cwd_names)
+
+_G.OpenLazyGitRepo = function(path)
+  vim.schedule(function()
+    vim.cmd.tabnew()
+    vim.cmd.tcd(vim.fn.fnameescape(path))
+  end)
+
+  return ""
+end
