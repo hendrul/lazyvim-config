@@ -118,6 +118,10 @@ return {
           },
         },
         projects = {
+          finder = "recent_projects",
+          max_depth = 6,
+          patterns = { ".git", ".git" },
+          dev = { "~/projects" },
           confirm = { "tcd", "picker_files" },
           win = {
             input = {
